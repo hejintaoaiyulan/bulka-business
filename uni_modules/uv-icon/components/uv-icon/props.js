@@ -30,7 +30,7 @@ export default {
 			type: String,
 			default: ''
 		},
-		// 自定义扩展前缀，方便用户扩展自己的图标库
+		// 自定义扩展前缀，方便用戶扩展自己的图标库
 		customPrefix: {
 			type: String,
 			default: 'uvicon'

@@ -11,9 +11,9 @@
 				v-if="showToolbar"
 				:cancelColor="cancelColor"
 				:confirmColor="confirmColor"
-				:cancelText="cancelText"
-				:confirmText="confirmText"
-				:title="title"
+				:cancelText="$t(cancelText)"
+				:confirmText="$t(confirmText)"
+				:title="$t(title)"
 				@cancel="cancel"
 				@confirm="confirm"
 			></uv-toolbar>
@@ -80,9 +80,9 @@
  * @property {Boolean}			loading				是否显示加载中状态（默认 false ）
  * @property {String | Number}	itemHeight			各列中，单个选项的高度（默认 44 ）
  * @property {String}			cancelText			取消按钮的文字（默认 '取消' ）
- * @property {String}			confirmText			确认按钮的文字（默认 '确定' ）
+ * @property {String}			confirmText			確認按钮的文字（默认 '確定' ）
  * @property {String}			cancelColor			取消按钮的颜色（默认 '#909193' ）
- * @property {String}			confirmColor		确认按钮的颜色（默认 '#3c9cff' ）
+ * @property {String}			confirmColor		確認按钮的颜色（默认 '#3c9cff' ）
  * @property {String}			color		文字颜色（默认 '' ）
  * @property {String}			activeColor		选中文字的颜色（默认 '' ）
  * @property {String | Number}	visibleItemCount	每列中可见选项的数量（默认 5 ）
@@ -93,7 +93,7 @@
  * @event {Function} close		关闭选择器时触发
  * @event {Function} cancel		点击取消按钮触发
  * @event {Function} change		当选择值变化时触发
- * @event {Function} confirm	点击确定按钮，返回当前选择的值
+ * @event {Function} confirm	点击確定按钮，返回当前选择的值
  */
 import mpMixin from '@/uni_modules/uv-ui-tools/libs/mixin/mpMixin.js'
 import mixin from '@/uni_modules/uv-ui-tools/libs/mixin/mixin.js'
@@ -172,7 +172,7 @@ export default {
 			this.$emit('cancel');
 			this.close();
 		},
-		// 点击工具栏的确定按钮
+		// 点击工具栏的確定按钮
 		confirm() {
 			// 在这里使用deepClone拷贝后，vue3会自动转换成原始对象，这样处理是因为cli项目可能出现不返回值的情况
 			this.$emit('confirm', this.$uv.deepClone({

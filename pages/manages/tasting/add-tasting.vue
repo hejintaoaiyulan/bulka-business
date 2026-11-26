@@ -7,7 +7,10 @@ import { getGoodsCategory, UploadUrl } from "../../../api/public";
 import { pick } from "lodash";
 import { getGoodsInfo, getGoodsTypes, saveGoods, getFoodConditionConfig } from "../../../api/goods";
 import { Toast } from "../../../utils";
-import { $t } from "@/i18n-helper";
+import { $t, locale } from "@/i18n-helper";
+const isEnglish = computed(() => locale.value === "en");
+import { useNavigationTitle } from "@/utils/navigationTitle";
+useNavigationTitle(() => navigationTitleKey);
 
 const { uploadFile, isUploading } = useFileUpload({ showUploadLoading: true });
 const types = ref([]);
@@ -42,6 +45,8 @@ const formData = ref({
   publish_status: 2,
   weigh: "",
 });
+
+let navigationTitleKey = "新增試吃商品";
 
 const startPicker = ref(null);
 const endPicker = ref(null);
@@ -83,11 +88,9 @@ const single = computed(() => {
 });
 
 onLoad((query) => {
+  navigationTitleKey = query?.id ? "編輯試吃商品" : "新增試吃商品";
   if (query?.id) {
     getInfo(query.id);
-    uni.setNavigationBarTitle({
-      title: $t("編輯試吃商品"),
-    });
   }
 });
 
@@ -396,7 +399,7 @@ const handleSave = () => {
                 inputAlign="right"
                 class="form-input"
                 :border="false"
-                placeholder="請輸入商品名稱"
+                placeholder="請輸入商品名稱(中文)"
                 fontSize="26rpx"
               />
             </view>
@@ -422,7 +425,7 @@ const handleSave = () => {
           <view class="form-item">
             <view class="form-label">
               <text class="red-text">*</text>
-              <text>{{ $t("商品描述") }}</text>
+              <text>{{ $t("商品描述") }}({{ $t("中文") }})</text>
             </view>
             <view class="form-value">
               <uv-input
@@ -430,7 +433,7 @@ const handleSave = () => {
                 inputAlign="right"
                 fontSize="26rpx"
                 :border="false"
-                placeholder="請輸入商品描述"
+                placeholder="請輸入商品描述(中文)"
               />
             </view>
           </view>
@@ -458,14 +461,17 @@ const handleSave = () => {
             </view>
             <view class="form-value" @click="categoryPicker.open()">
               <text class="placeholder">
-                {{ $t(formData.goods_category_name || "請選擇分類") }}
-                <text class="iconfont icon-arrow-right-copy"></text>
+                {{
+                  isEnglish
+                    ? formData.goods_category_name_en || $t("請選擇商品分類")
+                    : formData.goods_category_name || $t("請選擇商品分類")
+                }}<text class="iconfont icon-arrow-right-copy"></text>
               </text>
             </view>
             <uv-picker
               ref="categoryPicker"
               :columns="[categories]"
-              key-name="category_name"
+              :key-name="isEnglish ? category_name_en : category_name"
               @confirm="handleCategoryPickerConfirm"
             />
           </view>
@@ -476,14 +482,17 @@ const handleSave = () => {
             </view>
             <view class="form-value" @click="typePicker.open()">
               <text class="placeholder">
-                {{ $t(formData.goods_type_name || "請選擇分類") }}
-                <text class="iconfont icon-arrow-right-copy"></text>
+                {{
+                  isEnglish
+                    ? formData.goods_type_name_en || $t("請選擇商品分類")
+                    : formData.goods_type_name || $t("請選擇商品分類")
+                }}<text class="iconfont icon-arrow-right-copy"></text>
               </text>
             </view>
             <uv-picker
               ref="typePicker"
               :columns="[types]"
-              key-name="goods_type_name"
+              :key-name="isEnglish ? goods_type_name_en : goods_type_name"
               @confirm="handleTypePickerConfirm"
             />
           </view>
@@ -578,7 +587,7 @@ const handleSave = () => {
             </view>
           </view>
           <view class="form-item">
-            <view class="form-label">
+            <view class="form-label" style="max-width: 80vw">
               <!--                <text class="red-text">*</text>-->
               <text>{{ $t("商品折扣") }}</text>
               <text class="form-label-tip">({{ $t("超過50%折扣自動參加首頁試食活動") }})</text>

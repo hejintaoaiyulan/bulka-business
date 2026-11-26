@@ -5,6 +5,9 @@ import { ref, computed } from "vue";
 import { onShow, onPullDownRefresh } from "@dcloudio/uni-app";
 import { getShopToDayStatistics } from "@/api/shop";
 import { Toast } from "@/utils";
+import { $t } from "@/i18n-helper";
+import { useNavigationTitle } from "@/utils/navigationTitle";
+useNavigationTitle("統計數據");
 
 const info = ref({});
 
@@ -14,11 +17,11 @@ const chartData1 = computed(() => {
     xData: info.value.column2,
     data: [
       {
-        name: "點擊量",
+        name: $t("點擊量"),
         data: info.value.goodsPv || [],
       },
       {
-        name: "下單量",
+        name: $t("下單量"),
         data: info.value.orderNum || [],
       },
     ],
@@ -30,19 +33,19 @@ const chartData2 = computed(() => {
     xData: info.value.column2,
     data: [
       {
-        name: "連招1次點擊量",
+        name: $t("連招1次點擊量"),
         data: info.value.activity1 || [],
       },
       {
-        name: "連招2次點擊量",
+        name: $t("連招2次點擊量"),
         data: info.value.activity2 || [],
       },
       {
-        name: "連招3次點擊量",
+        name: $t("連招3次點擊量"),
         data: info.value.activity3 || [],
       },
       {
-        name: "連招4次點擊量",
+        name: $t("連招4次點擊量"),
         data: info.value.activity4 || [],
       },
     ],
@@ -54,19 +57,19 @@ const chartData3 = computed(() => {
     xData: info.value.column2,
     data: [
       {
-        name: "連招1次下單量",
+        name: $t("連招1次下單量"),
         data: info.value.activityOrder1 || [],
       },
       {
-        name: "連招2次下單量",
+        name: $t("連招2次下單量"),
         data: info.value.activityOrder2 || [],
       },
       {
-        name: "連招3次下單量",
+        name: $t("連招3次下單量"),
         data: info.value.activityOrder3 || [],
       },
       {
-        name: "連招4次下單量",
+        name: $t("連招4次下單量"),
         data: info.value.activityOrder4 || [],
       },
     ],

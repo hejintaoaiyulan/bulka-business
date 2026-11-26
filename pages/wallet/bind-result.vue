@@ -1,4 +1,10 @@
-<script setup></script>
+<script setup>
+import { useNavigationTitle } from "@/utils/navigationTitle";
+useNavigationTitle("添加銀行卡");
+
+
+
+</script>
 
 <template>
   <view class="container">

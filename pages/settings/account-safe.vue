@@ -1,4 +1,10 @@
 <script setup>
+import { useNavigationTitle } from "@/utils/navigationTitle";
+useNavigationTitle("賬戶安全中心");
+
+
+
+
 </script>
 
 <template>

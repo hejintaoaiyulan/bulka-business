@@ -8,6 +8,7 @@
 import {
   BaseUrl
 } from "@/api";
+import { $t } from "@/i18n-helper";
 
 export default {
   data() {
@@ -16,6 +17,7 @@ export default {
     }
   },
   onLoad(query) {
+    uni.setNavigationBarTitle({ title: $t("選擇位置") })
     this.webUrl = this.createUrl(query.latitude, query.longitude)
   },
   mounted() {

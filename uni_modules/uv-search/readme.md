@@ -1,8 +1,8 @@
-## Search 搜索 
+## Search 搜索
 
 > **组件名：uv-search**
 
-搜索组件，集成了常见搜索框所需功能，支持前后插槽，用户可以一键引入，开箱即用。
+搜索组件，集成了常见搜索框所需功能，支持前后插槽，用戶可以一键引入，开箱即用。
 
 # <a href="https://www.uvui.cn/components/search.html" target="_blank">查看文档</a>
 

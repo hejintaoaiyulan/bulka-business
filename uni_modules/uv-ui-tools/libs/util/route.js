@@ -13,7 +13,7 @@ class Router {
 			params: {}, // 传递的参数
 			animationType: 'pop-in', // 窗口动画,只在APP有效
 			animationDuration: 300, // 窗口动画持续时间,单位毫秒,只在APP有效
-			intercept: false ,// 是否需要拦截
+			intercept: false,// 是否需要拦截
 			events: {} // 页面间通信接口，用于监听被打开页面发送到当前页面的数据。hbuilderx 2.8.9+ 开始支持。
 		}
 		// 因为route方法是需要对外赋值给另外的对象使用，同时route内部有使用this，会导致route失去上下文
@@ -46,7 +46,7 @@ class Router {
 
 	// 对外的方法名称
 	async route(options = {}, params = {}) {
-		// 合并用户的配置和内部的默认配置
+		// 合并用戶的配置和内部的默认配置
 		let mergeConfig = {}
 
 		if (typeof options === 'string') {
@@ -58,7 +58,7 @@ class Router {
 			// 否则正常使用mergeConfig中的url和params进行拼接
 			mergeConfig.url = this.mixinParam(options.url, options.params)
 		}
-		// 如果本次跳转的路径和本页面路径一致，不执行跳转，防止用户快速点击跳转按钮，造成多次跳转同一个页面的问题
+		// 如果本次跳转的路径和本页面路径一致，不执行跳转，防止用戶快速点击跳转按钮，造成多次跳转同一个页面的问题
 		if (mergeConfig.url === page()) return
 
 		if (params.intercept) {
@@ -68,9 +68,9 @@ class Router {
 		mergeConfig.params = params
 		// 合并内外部参数
 		mergeConfig = deepMerge(this.config, mergeConfig)
-		// 判断用户是否定义了拦截器
+		// 判断用戶是否定义了拦截器
 		if (typeof mergeConfig.intercept === 'function') {
-			// 定一个promise，根据用户执行resolve(true)或者resolve(false)来决定是否进行路由跳转
+			// 定一个promise，根据用戶执行resolve(true)或者resolve(false)来决定是否进行路由跳转
 			const isNext = await new Promise((resolve, reject) => {
 				mergeConfig.intercept(mergeConfig, resolve)
 			})

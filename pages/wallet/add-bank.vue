@@ -1,8 +1,13 @@
 <script setup>
+
 import { ref, computed } from "vue";
 import { BankMap } from "@/utils/fields";
 import { Toast } from "@/utils";
 import { addBankCard } from "@/api/wallet";
+import { useNavigationTitle } from "@/utils/navigationTitle";
+useNavigationTitle("添加銀行卡");
+
+
 
 const formData = ref({
   bank_name: "",

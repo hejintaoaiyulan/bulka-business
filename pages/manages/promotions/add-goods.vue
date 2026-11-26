@@ -7,6 +7,9 @@ import { UploadUrl } from "../../../api/public";
 import { onShow, onLoad } from "@dcloudio/uni-app";
 import { uniqueId } from "lodash";
 import { $t } from "@/i18n-helper";
+import { useNavigationTitle } from "@/utils/navigationTitle";
+useNavigationTitle(() => navigationTitleKey);
+
 const { uploadFile } = useFileUpload();
 
 const formData = ref({
@@ -15,16 +18,16 @@ const formData = ref({
 });
 
 let option = {};
+let navigationTitleKey = "添加商品";
 onLoad((query) => {
   option = query;
-  if (query?.isEdit?.toString() === "1") {
+  const isEditing = query?.isEdit?.toString() === "1";
+  navigationTitleKey = isEditing ? "編輯商品" : "添加商品";
+  if (isEditing) {
     const data = uni.getStorageSync("PromotionGoods");
     uni.removeStorageSync("PromotionGoods");
     if (data) {
       formData.value = unref(data);
-      uni.setNavigationBarTitle({
-        title: $t("編輯優惠活動"),
-      });
     }
   }
 });
@@ -111,7 +114,7 @@ const handleSave = () => {
                 inputAlign="right"
                 class="form-input"
                 :border="false"
-                placeholder="請輸入商品名稱"
+                placeholder="請輸入商品名稱(中文)"
                 fontSize="26rpx"
               />
             </view>
@@ -137,7 +140,7 @@ const handleSave = () => {
           <view class="form-item">
             <view class="form-label">
               <text class="red-text">*</text>
-              <text>{{ $t("商品描述") }}</text>
+              <text>{{ $t("商品描述") }}({{ $t("中文") }})</text>
             </view>
             <view class="form-value">
               <uv-input
@@ -145,7 +148,7 @@ const handleSave = () => {
                 inputAlign="right"
                 fontSize="26rpx"
                 :border="false"
-                placeholder="請輸入商品描述"
+                placeholder="請輸入商品描述(中文)"
               />
             </view>
           </view>
@@ -239,12 +242,12 @@ const handleSave = () => {
           <view class="form-item">
             <view class="form-label">
               <!--                <text class="red-text">*</text>-->
-              <text>{{ $t("贈品名稱") }}</text>
+              <text>{{ $t("贈品名稱") }}({{ $t("中文") }})</text>
             </view>
             <view class="form-value">
               <uv-input
                 v-model="formData.freebies_name"
-                placeholder="請輸入贈品名稱"
+                placeholder="請輸入贈品名稱(中文)"
                 :border="false"
                 input-align="right"
                 fontSize="26rpx"

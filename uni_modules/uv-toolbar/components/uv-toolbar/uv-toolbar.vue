@@ -38,9 +38,9 @@ import props from "./props.js";
  * @property {Boolean}	show			是否展示工具条（默认 true ）
  * @property {Boolean}	showBorder			是否展示工具条下方边框（默认 false ）
  * @property {String}	cancelText		取消按钮的文字（默认 '取消' ）
- * @property {String}	confirmText		确认按钮的文字（默认 '确认' ）
+ * @property {String}	confirmText		確認按钮的文字（默认 '確認' ）
  * @property {String}	cancelColor		取消按钮的颜色（默认 '#909193' ）
- * @property {String}	confirmColor	确认按钮的颜色（默认 '#3c9cff' ）
+ * @property {String}	confirmColor	確認按钮的颜色（默认 '#3c9cff' ）
  * @property {String}	title	标题文字
  * @event {Function}
  * @example
@@ -54,7 +54,7 @@ export default {
     cancel() {
       this.$emit("cancel");
     },
-    // 点击确定按钮
+    // 点击確定按钮
     confirm() {
       this.$emit("confirm");
     },

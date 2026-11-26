@@ -1,10 +1,15 @@
 <script setup>
+
 import { ref } from "vue";
 import { getSMSCode, verifySms } from "../../api/public";
 import { setToken, Toast } from "../../utils";
 import { Regs } from "../../globalConfig";
 import UvInput from "../../uni_modules/uv-input/components/uv-input/uv-input.vue";
 import { forgetPwd } from "../../api/user";
+import { useNavigationTitle } from "@/utils/navigationTitle";
+useNavigationTitle("忘記密碼");
+
+
 
 const tips = ref("");
 const oldCode = ref();

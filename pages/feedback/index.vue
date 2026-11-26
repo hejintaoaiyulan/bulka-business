@@ -1,10 +1,15 @@
 <script setup>
+
 import { useFileUpload } from "../../utils/uploadFile";
 import { sendFeedback, UploadUrl } from "@/api/public";
 import { ref, unref, watch } from "vue";
 import { showModal } from "@/utils";
 import { omit } from "lodash";
 import { $t } from "@/i18n-helper";
+import { useNavigationTitle } from "@/utils/navigationTitle";
+useNavigationTitle("意見反饋");
+
+
 
 const { uploadFile, isUploading } = useFileUpload();
 

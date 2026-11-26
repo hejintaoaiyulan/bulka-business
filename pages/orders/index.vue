@@ -1,5 +1,5 @@
 <script setup>
-import { onUnmounted, ref } from "vue";
+import { onUnmounted, ref, computed } from "vue";
 import { usePageLoading } from "../../hooks";
 import {
   AcceptOrder,
@@ -11,7 +11,10 @@ import {
 import { onShow, onHide, onPullDownRefresh } from "@dcloudio/uni-app";
 import { showModal, Toast } from "../../utils";
 import UvImage from "../../uni_modules/uv-image/components/uv-image/uv-image.vue";
-import { $t } from "@/i18n-helper";
+import { $t, locale } from "@/i18n-helper";
+const isEnglish = computed(() => locale.value === "en");
+import { useNavigationTitle } from "@/utils/navigationTitle";
+useNavigationTitle("訂單");
 
 const storeTab = [
   {
@@ -258,9 +261,11 @@ const handleStopPush = (order, evt) => {
                   />
                 </view>
                 <view class="order-msg">
-                  <view class="order-title">{{ $t(goods.goods_name) }}</view>
+                  <view class="order-title">{{
+                    isEnglish && goods.goods_name ? goods.goods_name_en : goods.goods_name
+                  }}</view>
                   <view class="order-tip">
-                    {{ $t(goods.goods_spec_name) }}
+                    {{ isEnglish && goods.goods_desc ? goods.goods_desc_en : goods.goods_desc }}
                   </view>
                 </view>
               </view>
@@ -273,7 +278,9 @@ const handleStopPush = (order, evt) => {
                       style="width: 100rpx; height: 100rpx"
                     />
                   </view>
-                  <view class="goods-title">{{ $t(goods.goods_name) }}</view>
+                  <view class="goods-title">{{
+                    isEnglish && goods.goods_name ? goods.goods_name_en : goods.goods_name
+                  }}</view>
                 </view>
               </view>
               <view class="price-msg">

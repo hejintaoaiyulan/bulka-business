@@ -11,6 +11,8 @@ import { ActivityStatus } from "../../../utils/fields";
 import UvButton from "../../../uni_modules/uv-button/components/uv-button/uv-button.vue";
 import UvImage from "../../../uni_modules/uv-image/components/uv-image/uv-image.vue";
 import { $t } from "@/i18n-helper";
+import { useNavigationTitle } from "@/utils/navigationTitle";
+useNavigationTitle("優惠活動管理");
 
 const { getData, reload, dataList, delItem, loadNext } = usePageLoading(getDiscountActivityList, {
   onFinish: uni.stopPullDownRefresh,
@@ -135,7 +137,7 @@ const handleOver = (val) => {
         <uv-input
           v-model="requestParams.activity_name"
           prefix-icon="search"
-          placeholder="請輸入活動名稱"
+          placeholder="請輸入活動名稱(中文)"
           :border="false"
           @confirm="search"
           clearable
@@ -158,7 +160,7 @@ const handleOver = (val) => {
             <view class="name">{{ item.activity_name }}</view>
             <view class="status">
               <uv-tags
-                :text="ActivityStatus.map.get(item.status)"
+                :text="$t(ActivityStatus.map.get(item.status))"
                 plain
                 size="mini"
                 type="primary"

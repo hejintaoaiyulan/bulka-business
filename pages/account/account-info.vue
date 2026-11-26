@@ -7,6 +7,8 @@ import { getShopType, UploadUrl } from "../../api/public";
 import { useFileUpload } from "../../utils/uploadFile";
 import { pick } from "lodash";
 import { Toast } from "../../utils";
+import { useNavigationTitle } from "@/utils/navigationTitle";
+useNavigationTitle("商家資料");
 
 const formData = ref({
   order_on: 2,
@@ -215,7 +217,7 @@ const handleLocation = () => {
           <view class="form-item">
             <view class="form-label">
               <text class="red-text">*</text>
-              <text>{{ $t("店鋪名稱") }}</text>
+              <text>{{ $t("店鋪名稱") }}({{ $t("中文") }})</text>
             </view>
             <view class="form-value">
               <uv-input
@@ -223,7 +225,7 @@ const handleLocation = () => {
                 inputAlign="right"
                 fontSize="26rpx"
                 :border="false"
-                placeholder="請輸入店鋪名稱"
+                placeholder="請輸入店鋪名稱(中文)"
               />
             </view>
           </view>

@@ -27,17 +27,17 @@ export default {
 			type: String,
 			default: '取消'
 		},
-		// 确认按钮的文字
+		// 確認按钮的文字
 		confirmText: {
 			type: String,
-			default: '确定'
+			default: '確定'
 		},
 		// 取消按钮的颜色
 		cancelColor: {
 			type: String,
 			default: '#909193'
 		},
-		// 确认按钮的颜色
+		// 確認按钮的颜色
 		confirmColor: {
 			type: String,
 			default: '#3c9cff'

@@ -1,10 +1,15 @@
 <script setup>
+
 import { ref } from 'vue'
 import {useUserStore} from "../../model/user";
 import {getSMSCode, verifySms} from "../../api/public";
 import {Toast} from "../../utils";
 import UvInput from "../../uni_modules/uv-input/components/uv-input/uv-input.vue";
 import {changeMobile} from "../../api/user";
+import { useNavigationTitle } from "@/utils/navigationTitle";
+useNavigationTitle("修改手機綁定");
+
+
 
 const tips = ref('')
 const oldCode = ref()

@@ -12,8 +12,8 @@ function range(min = 0, max = 0, value = 0) {
 }
 
 /**
- * @description 用于获取用户传递值的px值  如果用户传递了"xxpx"或者"xxrpx"，取出其数值部分，如果是"xxxrpx"还需要用过uni.upx2px进行转换
- * @param {number|string} value 用户传递值的px值
+ * @description 用于获取用戶传递值的px值  如果用戶传递了"xxpx"或者"xxrpx"，取出其数值部分，如果是"xxxrpx"还需要用过uni.upx2px进行转换
+ * @param {number|string} value 用戶传递值的px值
  * @param {boolean} unit
  * @returns {number|string}
  */
@@ -304,7 +304,7 @@ function timeFormat(dateTime = null, formatStr = 'yyyy-mm-dd') {
 	else if (/^\d{10}$/.test(dateTime?.toString().trim())) {
 		date = new Date(dateTime * 1000)
 	}
-	// 若用户传入字符串格式时间戳，new Date无法解析，需做兼容
+	// 若用戶传入字符串格式时间戳，new Date无法解析，需做兼容
 	else if (typeof dateTime === 'string' && /^\d+$/.test(dateTime.trim())) {
 		date = new Date(Number(dateTime))
 	}
@@ -351,7 +351,7 @@ function timeFormat(dateTime = null, formatStr = 'yyyy-mm-dd') {
 function timeFrom(timestamp = null, format = 'yyyy-mm-dd') {
 	if (timestamp == null) timestamp = Number(new Date())
 	timestamp = parseInt(timestamp)
-	// 判断用户输入的时间戳是秒还是毫秒,一般前端js获取的时间戳是毫秒(13位),后端传过来的为秒(10位)
+	// 判断用戶输入的时间戳是秒还是毫秒,一般前端js获取的时间戳是毫秒(13位),后端传过来的为秒(10位)
 	if (timestamp.toString().length == 10) timestamp *= 1000
 	let timer = (new Date()).getTime() - timestamp
 	timer = parseInt(timer / 1000)
@@ -544,7 +544,7 @@ function priceFormat(number, decimals = 0, decimalPoint = '.', thousandsSeparato
 /**
  * @description 获取duration值
  * 如果带有ms或者s直接返回，如果大于一定值，认为是ms单位，小于一定值，认为是s单位
- * 比如以30位阈值，那么300大于30，可以理解为用户想要的是300ms，而不是想花300s去执行一个动画
+ * 比如以30位阈值，那么300大于30，可以理解为用戶想要的是300ms，而不是想花300s去执行一个动画
  * @param {String|number} value 比如: "1s"|"100ms"|1|100
  * @param {boolean} unit  提示: 如果是false 默认返回number
  * @return {string|number}

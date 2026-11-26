@@ -1,10 +1,15 @@
 <script setup>
+
 import { ref, computed } from "vue";
 import dayjs from "dayjs";
 import { usePageLoading } from "@/hooks";
 import { getWallet, getWithdrawList } from "@/api/wallet";
 import { onShow } from "@dcloudio/uni-app";
 import { $t } from "@/i18n-helper";
+import { useNavigationTitle } from "@/utils/navigationTitle";
+useNavigationTitle("提現記錄");
+
+
 
 const walletInfo = ref({});
 

@@ -1,4 +1,5 @@
 <script setup>
+
 import {ref, onUnmounted} from 'vue'
 import {getShopCheck, getShopType, SaveShopCheck, UploadUrl} from "../../api/public";
 import UvImage from "../../uni_modules/uv-image/components/uv-image/uv-image.vue";
@@ -6,6 +7,10 @@ import {useFileUpload} from "../../utils/uploadFile";
 import {onShow} from '@dcloudio/uni-app'
 import {pick} from "lodash";
 import { $t } from "@/i18n-helper";
+import { useNavigationTitle } from "@/utils/navigationTitle";
+useNavigationTitle("商家入駐");
+
+
 
 const currentStep = ref(1)
 const {uploadFile} = useFileUpload()

@@ -200,7 +200,7 @@ export const showModal = (content, title = '提示') => {
       title: $t(title),
       content: $t(content),
       cancelText: $t('取消'),
-      confirmText: $t('确定'),
+      confirmText: $t('確定'),
       success: (result) => {
         if (result.confirm) {
           resolve(result.confirm);

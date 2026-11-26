@@ -7,6 +7,9 @@ import { pick } from "lodash";
 import { addExchange, getExchangeDetail } from "../../../api/exchange";
 import { Toast } from "../../../utils";
 import { $t } from "@/i18n-helper";
+import { useNavigationTitle } from "@/utils/navigationTitle";
+useNavigationTitle(() => navigationTitleKey);
+
 const timeFormat = "YYYY-MM-DD HH:mm:ss";
 
 const formData = ref({
@@ -20,12 +23,12 @@ const formData = ref({
 const startTimePicker = ref();
 const endTimePicker = ref();
 
+let navigationTitleKey = "新增換購活動";
+
 onLoad((query) => {
+  navigationTitleKey = query?.id ? "編輯換購活動" : "新增換購活動";
   if (query.id) {
     getInfo(query.id);
-    uni.setNavigationBarTitle({
-      title: $t("編輯換購活動"),
-    });
   }
 });
 
@@ -169,12 +172,12 @@ const handleSubmit = () => {
           <view class="form-item">
             <view class="form-label">
               <text class="red-text">*</text>
-              <text>{{ $t("活動名稱") }}</text>
+              <text>{{ $t("活動名稱") }}({{ $t("中文") }})</text>
             </view>
             <view class="form-value">
               <uv-input
                 v-model="formData.activity_name"
-                placeholder="請輸入活動名稱"
+                placeholder="請輸入活動名稱(中文)"
                 :border="false"
                 input-align="right"
                 fontSize="26rpx"

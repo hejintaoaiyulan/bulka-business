@@ -2,7 +2,7 @@
 
 > **组件名：uv-subsection**
 
-该分段器一般用于用户从几个选项中选择某一个的场景。
+该分段器一般用于用戶从几个选项中选择某一个的场景。
 
 ### <a href="https://www.uvui.cn/components/subsection.html" target="_blank">查看文档</a>
 

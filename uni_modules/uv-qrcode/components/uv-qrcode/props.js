@@ -38,7 +38,7 @@ export default {
 		},
 		/**
 		 * canvas 类型，微信小程序默认使用2d，非2d微信官方已放弃维护，问题比较多
-		 * 注意：微信小程序type2d手机上正常，PC上微信内打开小程序toDataURL报错，看后期微信官方团队会不会做兼容，不兼容的话只能在自行判断在PC使用非2d，或者直接提示用户请在手机上操作，微信团队的海报中心小程序就是这么做的
+		 * 注意：微信小程序type2d手机上正常，PC上微信内打开小程序toDataURL报错，看后期微信官方团队会不会做兼容，不兼容的话只能在自行判断在PC使用非2d，或者直接提示用戶请在手机上操作，微信团队的海报中心小程序就是这么做的
 		 */
 		type: {
 			type: String,
@@ -66,7 +66,7 @@ export default {
 			type: Boolean,
 			default: undefined
 		},
-		//H5保存即自动下载（在支持的环境下），默认false为仅弹层提示用户需要长按图片保存，不会自动下载
+		//H5保存即自动下载（在支持的环境下），默认false为仅弹层提示用戶需要长按图片保存，不会自动下载
 		h5SaveIsDownload: {
 			type: Boolean,
 			default: false

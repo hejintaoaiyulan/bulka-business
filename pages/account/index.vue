@@ -1,9 +1,15 @@
 <script setup>
+
 import { useUserStore } from "../../model/user";
 import { computed } from "vue";
 import { onShow } from "@dcloudio/uni-app";
 import { useNotAuthModal } from "../../hooks";
 import PageWrapper from "@/components/PageWrapper.vue";
+import { useNavigationTitle } from "@/utils/navigationTitle";
+useNavigationTitle("個人中心");
+
+
+
 
 const { open } = useNotAuthModal();
 

@@ -1,8 +1,8 @@
-## SafeBottom 底部安全区 
+## SafeBottom 底部安全区
 
 > **组件名：uv-safe-bottom**
 
-这个适配，主要是针对IPhone X等一些底部带指示条的机型，指示条的操作区域与页面底部存在重合，容易导致用户误操作，因此我们需要针对这些机型进行底部安全区适配。
+这个适配，主要是针对IPhone X等一些底部带指示条的机型，指示条的操作区域与页面底部存在重合，容易导致用戶误操作，因此我们需要针对这些机型进行底部安全区适配。
 
 ### <a href="https://www.uvui.cn/guide/safeAreaInset.html" target="_blank">查看文档</a>
 

@@ -2,7 +2,7 @@
 
 > **组件名：uv-overlay**
 
-创建一个遮罩层，用于强调特定的页面元素，并阻止用户对遮罩下层的内容进行操作，一般用于弹窗场景，uv-popup、uv-toast、uv-tooltip等组件就是用了该组件。
+创建一个遮罩层，用于强调特定的页面元素，并阻止用戶对遮罩下层的内容进行操作，一般用于弹窗场景，uv-popup、uv-toast、uv-tooltip等组件就是用了该组件。
 
 ### <a href="https://www.uvui.cn/components/overlay.html" target="_blank">查看文档</a>
 

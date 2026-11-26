@@ -1,4 +1,5 @@
 <script setup>
+
 import { onLoad } from "@dcloudio/uni-app";
 import { ref, computed, unref } from "vue";
 import { getGoodsInfo } from "../../../api/goods";
@@ -6,6 +7,11 @@ import UvPopup from "../../../uni_modules/uv-popup/components/uv-popup/uv-popup.
 import UvInput from "../../../uni_modules/uv-input/components/uv-input/uv-input.vue";
 import { Toast } from "../../../utils";
 import { $t } from "@/i18n-helper";
+import { useNavigationTitle } from "@/utils/navigationTitle";
+useNavigationTitle("編輯換購商品");
+
+
+
 const popUp = ref();
 
 const formData = ref({});

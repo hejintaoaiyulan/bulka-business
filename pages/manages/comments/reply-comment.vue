@@ -3,6 +3,8 @@ import { onLoad } from "@dcloudio/uni-app";
 import { ref } from "vue";
 import { replyComment } from "../../../api/commentary";
 import { Toast } from "../../../utils";
+import { useNavigationTitle } from "@/utils/navigationTitle";
+useNavigationTitle("評論管理");
 
 const formData = ref({
   id: "",
@@ -35,10 +37,10 @@ const handleSubmit = () => {
         <view class="title"
           >正在回復“
           <text>{{ formData.user_name }}</text>
-          ”的評價
+          ”的評價({{ $t("中文") }})
         </view>
         <view class="msg">
-          <uv-textarea placeholder="請輸入" v-model="formData.response"></uv-textarea>
+          <uv-textarea placeholder="請輸入(中文)" v-model="formData.response"></uv-textarea>
         </view>
       </view>
       <view class="reply-content">

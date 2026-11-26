@@ -4,7 +4,11 @@ import { uniqueId } from "lodash";
 import { delGoodsType, getGoodsTypes, saveGoodsType } from "../../../api/goods";
 import { onShow } from "@dcloudio/uni-app";
 import { Toast } from "../../../utils";
-import { $t } from "@/i18n-helper";
+import { $t, locale } from "@/i18n-helper";
+const isEnglish = computed(() => locale.value === "en");
+
+import { useNavigationTitle } from "@/utils/navigationTitle";
+useNavigationTitle("商品分類");
 
 const popRef = ref();
 
@@ -103,7 +107,7 @@ onShow(() => {
         :key="item.key"
         @click="handleEditTag(item)"
       >
-        <view>{{ $t(item.goods_type_name) }}({{ $t(item.goods_type_name_en) }})</view>
+        <view>{{ $t(isEnglish ? item.goods_type_name_en : item.goods_type_name) }}</view>
         <view class="remove-icon flex-center" @click.stop="handleRemoveTag(item.id)">
           <text class="iconfont icon-jianhao"></text>
         </view>
@@ -117,14 +121,14 @@ onShow(() => {
         <view class="title">{{ $t("添加分類") }}</view>
         <view class="form">
           <view class="form-item">
-            <uv-input placeholder="輸入分類名稱" v-model="addFormData.goods_type_name" />
+            <uv-input placeholder="輸入分類名稱(中文)" v-model="addFormData.goods_type_name" />
           </view>
           <view class="form-item">
             <uv-input placeholder="輸入分類名稱(英文)" v-model="addFormData.goods_type_name_en" />
           </view>
           <view class="form-item">
             <uv-input
-              :placeholder="`輸入排序（數字越大排序越靠前 當前最大 ${maxSort}）`"
+              :placeholder="`${$t('輸入排序')}（${$t('數字越大排序越靠前 當前最大')} ${maxSort}）`"
               type="number"
               v-model="addFormData.weigh"
             />

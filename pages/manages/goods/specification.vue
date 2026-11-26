@@ -195,7 +195,7 @@ const handleSubmit = () => {
           <view class="form-item">
             <view class="form-label">
               <text class="red-text">*</text>
-              <text>{{ $t("規格名稱") }}</text>
+              <text>{{ $t("規格名稱") }}({{ $t("中文") }})</text>
             </view>
             <view class="form-value">
               <uv-input
@@ -204,7 +204,7 @@ const handleSubmit = () => {
                 inputAlign="right"
                 class="form-input"
                 :border="false"
-                placeholder="請輸入規格名稱"
+                placeholder="請輸入規格名稱(中文)"
                 fontSize="26rpx"
               />
             </view>
@@ -285,7 +285,7 @@ const handleSubmit = () => {
         <view class="title">{{ $t(isEditMode ? "編輯規格項" : "新增規格項") }}</view>
         <view class="form">
           <view class="form-item">
-            <uv-input placeholder="輸入規格項名稱" v-model="activeForm.name" />
+            <uv-input placeholder="輸入規格項名稱(中文)" v-model="activeForm.name" />
           </view>
           <view class="form-item">
             <uv-input placeholder="輸入規格項名稱(英文)" v-model="activeForm.name_en" />

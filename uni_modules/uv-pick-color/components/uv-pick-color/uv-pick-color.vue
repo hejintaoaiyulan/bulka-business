@@ -269,7 +269,7 @@
 				this.$emit('cancel');
 				this.close();
 			},
-			// 点击工具栏的确定按钮
+			// 点击工具栏的確定按钮
 			confirmHandler() {
 				this.$emit('confirm', {
 					rgba: this.rgba,

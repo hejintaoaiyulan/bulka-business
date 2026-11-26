@@ -232,7 +232,7 @@ var calendar = {
     solarDays: function (y, m) {
         if (m > 12 || m < 1) { return -1 } // 若参数错误 返回-1
         var ms = m - 1
-        if (ms == 1) { // 2月份的闰平规律测算后确认返回28或29
+        if (ms == 1) { // 2月份的闰平规律测算后確認返回28或29
             return (((y % 4 == 0) && (y % 100 != 0) || (y % 400 == 0)) ? 29 : 28)
         } else {
             return (this.solarMonth[ms])

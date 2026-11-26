@@ -1,10 +1,15 @@
 <script setup>
+
 import {ref} from 'vue'
 import {Toast} from "../../utils";
 import UvInput from "../../uni_modules/uv-input/components/uv-input/uv-input.vue";
 import {changePwd, forgetPwd} from "../../api/user";
 import {useUserStore} from "../../model/user";
 import {getSMSCode, verifySms} from "../../api/public";
+import { useNavigationTitle } from "@/utils/navigationTitle";
+useNavigationTitle("登錄密碼修改");
+
+
 
 const tabs = [{name: '驗證碼重置', key: 1}, {name: '舊密碼重置', key: 2}]
 const tips = ref('')

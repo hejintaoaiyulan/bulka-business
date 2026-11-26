@@ -176,12 +176,12 @@ import props from "./props.js";
  * @property {String}			formType				用于 <form> 组件，点击分别会触发 <form> 组件的 submit/reset 事件
  * @property {String}			appParameter			打开 APP 时，向 APP 传递的参数，open-type=launchApp时有效 （注：只微信小程序、QQ小程序有效）
  * @property {Boolean}			hoverStopPropagation	指定是否阻止本节点的祖先节点出现点击态，微信小程序有效（默认 true ）
- * @property {String}			lang					指定返回用户信息的语言，zh_CN 简体中文，zh_TW 繁体中文，en 英文（默认 en ）
+ * @property {String}			lang					指定返回用戶信息的语言，zh_CN 简体中文，zh_TW 繁体中文，en 英文（默认 en ）
  * @property {String}			sessionFrom				会话来源，openType="contact"时有效
  * @property {String}			sendMessageTitle		会话内消息卡片标题，openType="contact"时有效
  * @property {String}			sendMessagePath			会话内消息卡片点击跳转小程序路径，openType="contact"时有效
  * @property {String}			sendMessageImg			会话内消息卡片图片，openType="contact"时有效
- * @property {Boolean}			showMessageCard			是否显示会话内消息卡片，设置此参数为 true，用户进入客服会话会在右下角显示"可能要发送的小程序"提示，用户点击后可以快速发送小程序消息，openType="contact"时有效（默认false）
+ * @property {Boolean}			showMessageCard			是否显示会话内消息卡片，设置此参数为 true，用戶进入客服会话会在右下角显示"可能要发送的小程序"提示，用戶点击后可以快速发送小程序消息，openType="contact"时有效（默认false）
  * @property {String}			dataName				额外传参参数，用于小程序的data-xxx属性，通过target.dataset.name获取
  * @property {String | Number}	throttleTime			节流，一定时间内只能触发一次 （默认 0 )
  * @property {String | Number}	hoverStartTime			按住后多久出现点击态，单位毫秒 （默认 0 )
@@ -193,7 +193,7 @@ import props from "./props.js";
  * @property {Object}			customStyle				定义需要用到的外部样式
  * @event {Function}	click			非禁止并且非加载中，才能点击
  * @event {Function}	getphonenumber	open-type="getPhoneNumber"时有效
- * @event {Function}	getuserinfo		用户点击该按钮时，会返回获取到的用户信息，从返回参数的detail中获取到的值同uni.getUserInfo
+ * @event {Function}	getuserinfo		用戶点击该按钮时，会返回获取到的用戶信息，从返回参数的detail中获取到的值同uni.getUserInfo
  * @event {Function}	error			当使用开放能力时，发生错误的回调
  * @event {Function}	opensetting		在打开授权设置页并关闭后回调
  * @event {Function}	launchapp		打开 APP 成功的回调

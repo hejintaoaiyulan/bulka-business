@@ -5,6 +5,11 @@ import { AcceptOrder, cancelOrder, getOrderDetail, ServingFood } from "../../api
 import { OrderStatusText } from "../../utils/fields";
 import UvButton from "../../uni_modules/uv-button/components/uv-button/uv-button.vue";
 import { scanCodeByOrder, showModal, Toast } from "../../utils";
+import { useNavigationTitle } from "@/utils/navigationTitle";
+useNavigationTitle("訂單詳情");
+
+import { $t, locale } from "@/i18n-helper";
+const isEnglish = computed(() => locale.value === "en");
 
 let option = {};
 const info = ref({});
@@ -122,9 +127,11 @@ const handleScanCode = () => {
               />
             </view>
             <view class="order-msg">
-              <view class="order-title">{{ goods.goods_name }}</view>
+              <view class="order-title">{{
+                isEnglish && item.goods_name_en ? item.goods_name_en : item.goods_name
+              }}</view>
               <view class="order-tip">
-                {{ goods.goods_spec_name }}
+                {{ isEnglish && item.goods_desc ? item.goods_desc_en : item.goods_desc }}
               </view>
             </view>
           </view>

@@ -2,7 +2,7 @@
 
 > **组件名：uv-code-input**
 
-该组件一般用于验证用户短信验证码的场景，输入框或横线多种模式可选。
+该组件一般用于验证用戶短信验证码的场景，输入框或横线多种模式可选。
 
 # <a href="https://www.uvui.cn/components/codeInput.html" target="_blank">查看文档</a>
 

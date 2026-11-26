@@ -1,4 +1,10 @@
-<script setup></script>
+<script setup>
+import { useNavigationTitle } from "@/utils/navigationTitle";
+useNavigationTitle("提現結果");
+
+
+
+</script>
 
 <template>
   <view class="container">

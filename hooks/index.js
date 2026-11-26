@@ -30,7 +30,7 @@ export const useNotAuthModal = () => {
         title: $t("提示"),
         content: $t(tip),
         cancelText: $t("取消"),
-        confirmText: $t("确定"),
+        confirmText: $t("確定"),
         showCancel: false,
         success: (result) => {
           if (result.confirm)

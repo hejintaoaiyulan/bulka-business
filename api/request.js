@@ -90,7 +90,10 @@ async function request(options) {
         mask: true
       })
     }
-    mergedOptions.data.lang = lang
+    mergedOptions.data = {
+      ...(mergedOptions.data || {}),
+      lang
+    }
     // 創建請求
     const requestTask = uni.request({
       url: mergedOptions.baseUrl.concat(mergedOptions.url),

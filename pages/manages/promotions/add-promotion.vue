@@ -1,13 +1,17 @@
 <script setup>
 import { onLoad, onShow } from "@dcloudio/uni-app";
-import { ref, unref, toRef } from "vue";
+import { ref, unref, toRef, computed } from "vue";
 import UvDatetimePicker from "../../../uni_modules/uv-datetime-picker/components/uv-datetime-picker/uv-datetime-picker.vue";
 import dayjs from "dayjs";
 import { pick } from "lodash";
 import { getDiscountActivityInfo, updateDiscountActivity } from "../../../api/discount";
 import { Toast } from "../../../utils";
 import { useUserStore } from "@/model/user";
-import { $t } from "@/i18n-helper";
+import { $t, locale } from "@/i18n-helper";
+const isEnglish = computed(() => locale.value === "en");
+import { useNavigationTitle } from "@/utils/navigationTitle";
+useNavigationTitle(() => navigationTitleKey);
+
 const startTimePicker = ref();
 const endTimePicker = ref();
 const timeFormat = "YYYY-MM-DD HH:mm:ss";
@@ -24,6 +28,8 @@ const formData = ref({
   goods: [],
 });
 
+let navigationTitleKey = "新增優惠活動";
+
 const getInfo = (id) => {
   getDiscountActivityInfo({ id }).then((res) => {
     formData.value = res.data || { goods: [] };
@@ -38,11 +44,9 @@ const getInfo = (id) => {
 };
 
 onLoad((query) => {
+  navigationTitleKey = query?.id ? "編輯優惠活動" : "新增優惠活動";
   if (query?.id) {
     getInfo(query.id);
-    uni.setNavigationBarTitle({
-      title: $t("編輯優惠活動"),
-    });
   }
 });
 
@@ -155,12 +159,12 @@ const handleSubmit = () => {
           <view class="form-item">
             <view class="form-label">
               <text class="red-text">*</text>
-              <text>{{ $t("活動名稱") }}</text>
+              <text>{{ $t("活動名稱") }}({{ $t("中文") }})</text>
             </view>
             <view class="form-value">
               <uv-input
                 v-model="formData.activity_name"
-                placeholder="請輸入活動名稱"
+                placeholder="請輸入活動名稱(中文)"
                 :border="false"
                 input-align="right"
                 fontSize="26rpx"
@@ -249,9 +253,11 @@ const handleSubmit = () => {
                   />
                 </view>
                 <view class="order-msg">
-                  <view class="order-title">{{ item.goods_name }}</view>
+                  <view class="order-title">{{
+                    isEnglish && item.goods_name_en ? item.goods_name_en : item.goods_name
+                  }}</view>
                   <view class="order-tip">
-                    {{ item.goods_desc }}
+                    {{ isEnglish && item.goods_desc ? item.goods_desc_en : item.goods_desc }}
                   </view>
                   <view class="price-msg">
                     <view class="price">{{ $t("換購價") }} HK$ {{ item.sale_price }}</view>

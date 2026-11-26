@@ -2,9 +2,14 @@
 import { getGoodsTypes, goodsList } from "../../../api/goods";
 import { onShow, onLoad, onReachBottom } from "@dcloudio/uni-app";
 import { usePageLoading } from "../../../hooks";
-import { ref } from "vue";
+import { ref, computed } from "vue";
 import { pick } from "lodash";
 import { Toast } from "../../../utils";
+import { useNavigationTitle } from "@/utils/navigationTitle";
+useNavigationTitle("選擇換購商品");
+
+import { $t, locale } from "@/i18n-helper";
+const isEnglish = computed(() => locale.value === "en");
 
 const { reload, loadNext, dataList } = usePageLoading(goodsList, {
   onFinish: uni.stopPullDownRefresh,
@@ -52,6 +57,7 @@ onLoad((query) => {
 const handleSetType = (val) => {
   requestParams.value.goods_type_id = val.id;
   requestParams.value.goods_type_name = val.goods_type_name;
+  requestParams.value.goods_type_name_en = val.goods_type_name_en;
   search();
 };
 
@@ -84,7 +90,7 @@ const handleSubmit = () => {
         <view class="left-search">
           <uv-input
             v-model="requestParams.goods_name"
-            placeholder="請輸入商品名稱"
+            placeholder="請輸入商品名稱(中文)"
             prefixIcon="search"
             fontSize="28rpx"
             style="width: 100%"
@@ -93,13 +99,19 @@ const handleSubmit = () => {
           />
         </view>
         <view class="right-search" @click="typePicker.open()">
-          <view>{{ $t(requestParams.goods_type_name || "選擇商品分類") }}</view>
+          <view>
+            {{
+              isEnglish
+                ? requestParams.goods_type_name_en || $t("請選擇商品分類")
+                : requestParams.goods_type_name || $t("請選擇商品分類")
+            }}
+          </view>
           <text class="iconfont icon-arrow-right-copy"></text>
         </view>
         <uv-picker
           ref="typePicker"
           :columns="[types]"
-          key-name="goods_type_name"
+          :key-name="isEnglish ? goods_type_name_en : goods_type_name"
           @confirm="handleTypePickerConfirm"
         />
       </view>

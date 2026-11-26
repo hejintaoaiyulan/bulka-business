@@ -2,9 +2,13 @@
 import { onShow, onPullDownRefresh } from "@dcloudio/uni-app";
 import { delGoods, getGoodsTypes, goodsList, goodsPublish } from "../../../api/goods";
 import { usePageLoading } from "../../../hooks";
-import { ref } from "vue";
+import { ref, computed } from "vue";
 import { PublishStatus } from "../../../utils/fields";
-import { $t } from "@/i18n-helper";
+import { $t, locale } from "@/i18n-helper";
+const isEnglish = computed(() => locale.value === "en");
+import { useNavigationTitle } from "@/utils/navigationTitle";
+useNavigationTitle("商品管理");
+
 const { reload, dataList, loadNext, delItem, getData } = usePageLoading(goodsList, {
   loadInInit: true,
   onFinish: uni.stopPullDownRefresh,
@@ -116,6 +120,7 @@ const getTypes = () => {
 const handleChangeSearchType = (val) => {
   requestParams.value.goods_type_id = val.id;
   requestParams.value.goods_type_name = val.goods_type_name;
+  requestParams.value.goods_type_name_en = val.goods_type_name_en;
   search();
 };
 
@@ -153,7 +158,7 @@ onShow(() => {
         <view class="left-search">
           <uv-input
             v-model="requestParams.goods_name"
-            placeholder="請輸入商品名稱"
+            placeholder="請輸入商品名稱(中文)"
             prefixIcon="search"
             fontSize="28rpx"
             style="width: 100%"
@@ -162,13 +167,19 @@ onShow(() => {
           />
         </view>
         <view class="right-search" @click="typePicker.open()">
-          <view>{{ $t(requestParams.goods_type_name || "選擇商品分類") }}</view>
+          <view>
+            {{
+              isEnglish
+                ? requestParams.goods_type_name_en || $t("請選擇商品分類")
+                : requestParams.goods_type_name || $t("請選擇商品分類")
+            }}
+          </view>
           <text class="iconfont icon-arrow-right-copy"></text>
         </view>
         <uv-picker
           ref="typePicker"
           :columns="[types]"
-          key-name="goods_type_name"
+          :key-name="isEnglish ? goods_type_name_en : goods_type_name"
           @confirm="handleTypePickerConfirm"
         />
       </view>
@@ -193,7 +204,7 @@ onShow(() => {
           <view class="goods-item" v-for="item in dataList" :key="item.id">
             <view class="goods-title">
               <view class="goods-tag">
-                {{ item.goods_type_name }}
+                {{ isEnglish ? item.goods_type_name_en : item.goods_type_name }}
               </view>
               <view
                 class="goods-status"
@@ -208,8 +219,12 @@ onShow(() => {
                 <image :src="item.goods_image" mode="aspectFit" />
               </view>
               <view class="goods-msg">
-                <view class="goods-name">{{ item.goods_name }}</view>
-                <view class="goods-tip">{{ item.goods_desc }}</view>
+                <view class="goods-name">{{
+                  isEnglish ? item.goods_name_en : item.goods_name
+                }}</view>
+                <view class="goods-tip">{{
+                  isEnglish ? item.goods_desc_en : item.goods_desc
+                }}</view>
                 <view class="goods-price">
                   <view class="price">HK$ {{ item.sale_price }}</view>
                   <view class="inventory">

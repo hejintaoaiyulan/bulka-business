@@ -1,5 +1,11 @@
 <script setup>
+
 import UvButton from "../../../uni_modules/uv-button/components/uv-button/uv-button.vue";
+import { useNavigationTitle } from "@/utils/navigationTitle";
+useNavigationTitle("添加成功");
+
+
+
 
 const handleBack = () => {
   uni.navigateBack({});

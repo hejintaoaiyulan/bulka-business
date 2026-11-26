@@ -19,7 +19,7 @@ export default {
 			type: String,
 			default: 'id'
 		},
-		// 每次插入数据的事件间隔，间隔越长能保证两列高度相近，但是用户体验不好，单位ms
+		// 每次插入数据的事件间隔，间隔越长能保证两列高度相近，但是用戶体验不好，单位ms
 		addTime: {
 			type: Number,
 			default: 200

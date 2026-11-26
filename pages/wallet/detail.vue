@@ -1,9 +1,14 @@
 <script setup>
+
 import { ref } from "vue";
 import { onLoad, onShow, onPullDownRefresh, onReachBottom } from "@dcloudio/uni-app";
 import { usePageLoading } from "@/hooks";
 import { sellerOrder } from "@/api/wallet";
 import { omit } from "lodash";
+import { useNavigationTitle } from "@/utils/navigationTitle";
+useNavigationTitle("訂單明細");
+
+
 
 const { dataList, loadNext, reload, pageParams } = usePageLoading(sellerOrder, {
   onFinish: uni.stopPullDownRefresh,

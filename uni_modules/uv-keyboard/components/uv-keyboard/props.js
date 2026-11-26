@@ -50,12 +50,12 @@ export default {
 			type: Boolean,
 			default: true
 		},
-		// 是否允许点击确认按钮关闭组件
+		// 是否允许点击確認按钮关闭组件
 		closeOnClickConfirm: {
 			type: Boolean,
 			default: true
 		},
-		// 是否显示遮罩，某些时候数字键盘时，用户希望看到自己的数值，所以可能不想要遮罩
+		// 是否显示遮罩，某些时候数字键盘时，用戶希望看到自己的数值，所以可能不想要遮罩
 		overlay: {
 			type: Boolean,
 			default: true
@@ -70,10 +70,10 @@ export default {
 			type: String,
 			default: '取消'
 		},
-		// 确认按钮的文字
+		// 確認按钮的文字
 		confirmText: {
 			type: String,
-			default: '确定'
+			default: '確定'
 		},
 		// 输入一个中文后，是否自动切换到英文
 		autoChange: {
@@ -83,7 +83,7 @@ export default {
 		// 被禁用的键
 		disKeys: {
 			type: Array,
-			default: ()=>[]
+			default: () => []
 		},
 		// 是否自定义abc
 		customabc: {

@@ -1,9 +1,14 @@
 <script setup>
+
 import { ref } from "vue";
 import { getSMSCode } from "../../api/public";
 import { Register } from "../../api/login";
 import { Regs } from "../../globalConfig";
 import { Toast, setToken } from "../../utils";
+import { useNavigationTitle } from "@/utils/navigationTitle";
+useNavigationTitle("註冊");
+
+
 
 const tips = ref("");
 const oldCode = ref();

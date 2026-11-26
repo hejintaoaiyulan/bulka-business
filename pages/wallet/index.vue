@@ -1,8 +1,13 @@
 <script setup>
+
 import { ref } from "vue";
 import { getWallet, getWalletLog } from "@/api/wallet";
 import { onShow, onPullDownRefresh, onReachBottom } from "@dcloudio/uni-app";
 import { usePageLoading } from "@/hooks";
+import { useNavigationTitle } from "@/utils/navigationTitle";
+useNavigationTitle("商家錢包");
+
+
 
 const walletInfo = ref({});
 const { reload, dataList, loadNext } = usePageLoading(getWalletLog, {});

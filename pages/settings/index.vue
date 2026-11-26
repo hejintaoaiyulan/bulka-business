@@ -7,6 +7,9 @@ import { showModal } from "@/utils";
 // import UvPicker from "../../uni_modules/uv-picker/components/uv-picker/uv-picker.vue";
 import { $t } from "@/i18n-helper";
 import { useI18n } from "vue-i18n";
+import { useNavigationTitle } from "@/utils/navigationTitle";
+useNavigationTitle("設置");
+
 const { locale } = useI18n();
 
 const pickerRef = ref(null);
@@ -22,7 +25,7 @@ const openLangPicker = () => {
   pickerRef.value.open();
 };
 
-// 确认选择，返回下标数组
+// 確認选择，返回下标数组
 const onPickerConfirm = (e) => {
   const item = e.value[0];
   console.log(e);
@@ -53,14 +56,16 @@ const hideItem = computed(() => {
 });
 
 const handleDestroy = () => {
-  showModal("確定注銷賬號嗎？").then((res) => {
+  showModal($t("確定注銷賬號嗎？")).then((res) => {
     uni.showLoading({
-      title: "請稍後",
+      title: $t("請稍後"),
     });
     setTimeout(() => {
       uni.showModal({
-        title: "提示",
-        content: "您的注銷申請已提交，請您耐心等待結果",
+        title: $t("提示"),
+        content: $t("您的注銷申請已提交，請您耐心等待結果"),
+        cancelText: $t("取消"),
+        confirmText: $t("確定"),
         showCancel: false,
       });
       uni.hideLoading();
@@ -118,18 +123,20 @@ const handleDestroy = () => {
     </uv-cell-group>
     <view class="logout" v-if="!hideItem">
       <view class="logout-btn" @click="handleDestroy">
-        <text>注銷賬號</text>
+        <text>{{ $t("注銷賬號") }}</text>
       </view>
     </view>
     <view class="logout-button" @click="handleLogout">
-      <uv-button custom-style="background: black; color: #fff" size="large">安全退出登錄</uv-button>
+      <uv-button custom-style="background: black; color: #fff" size="large">{{
+        $t("安全退出登錄")
+      }}</uv-button>
     </view>
 
     <uv-picker
       ref="pickerRef"
       keyName="name"
       :columns="langList"
-      title="请选择"
+      title="請選擇"
       @confirm="onPickerConfirm"
     />
   </view>

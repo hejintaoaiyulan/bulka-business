@@ -10,17 +10,17 @@ export default {
 			type: String,
 			default: ''
 		},
-		// 确认文案
+		// 確認文案
 		confirmText: {
 			type: String,
-			default: '确认'
+			default: '確認'
 		},
 		// 取消文案
 		cancelText: {
 			type: String,
 			default: '取消'
 		},
-		// 是否显示确认按钮
+		// 是否显示確認按钮
 		showConfirmButton: {
 			type: Boolean,
 			default: true
@@ -30,7 +30,7 @@ export default {
 			type: Boolean,
 			default: false
 		},
-		// 确认按钮颜色
+		// 確認按钮颜色
 		confirmColor: {
 			type: String,
 			default: '#2979ff'
@@ -40,7 +40,7 @@ export default {
 			type: String,
 			default: '#606266'
 		},
-		// 对调确认和取消的位置
+		// 对调確認和取消的位置
 		buttonReverse: {
 			type: Boolean,
 			default: false
@@ -55,7 +55,7 @@ export default {
 			type: [String, Number],
 			default: 10075
 		},
-		// 是否异步关闭，只对确定按钮有效
+		// 是否异步关闭，只对確定按钮有效
 		asyncClose: {
 			type: Boolean,
 			default: false

@@ -1,7 +1,12 @@
 <script setup>
+
 import { onLoad } from "@dcloudio/uni-app";
 import { ref, shallowRef } from "vue";
 import { getProtocol } from "@/api/public";
+import { useNavigationTitle } from "@/utils/navigationTitle";
+useNavigationTitle("協議信息");
+
+
 
 const pageQuery = shallowRef({});
 const content = ref({});

@@ -2,7 +2,7 @@
 
 > **组件名：uv-avatar**
 
-本组件一般用于展示头像的地方，如个人中心，或者评论列表页的用户头像展示等场所。
+本组件一般用于展示头像的地方，如个人中心，或者评论列表页的用戶头像展示等场所。
 
 ### <a href="https://www.uvui.cn/components/avatar.html" target="_blank">查看文档</a>
 

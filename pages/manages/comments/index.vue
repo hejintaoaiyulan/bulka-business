@@ -1,12 +1,18 @@
 <script setup>
+
 import { ref } from "vue";
 import { usePageLoading } from "../../../hooks";
 import {
+
   countComment,
   getCommentList,
   commentary_getScoringCriteria,
 } from "../../../api/commentary";
 import { onShow, onLoad, onReachBottom } from "@dcloudio/uni-app";
+import { useNavigationTitle } from "@/utils/navigationTitle";
+useNavigationTitle("評論管理");
+
+
 
 const { dataList, getData, loadNext, reload } = usePageLoading(getCommentList, {
   onFinish: uni.stopPullDownRefresh,

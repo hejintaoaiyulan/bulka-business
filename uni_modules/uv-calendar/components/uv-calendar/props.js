@@ -80,22 +80,22 @@ export default {
 			type: Boolean,
 			default: true
 		},
-		// 确定按钮的文字
+		// 確定按钮的文字
 		confirmText: {
 			type: String,
-			default: '确定'
+			default: '確定'
 		},
-		// 确认按钮处于禁用状态时的文字
+		// 確認按钮处于禁用状态时的文字
 		confirmDisabledText: {
 			type: String,
-			default: '确定'
+			default: '確定'
 		},
 		// 是否允许点击遮罩关闭日历
 		closeOnClickOverlay: {
 			type: Boolean,
 			default: false
 		},
-		// 是否允许点击确认按钮关闭日历
+		// 是否允许点击確認按钮关闭日历
 		closeOnClickConfirm: {
 			type: Boolean,
 			default: true
@@ -105,7 +105,7 @@ export default {
 			type: Boolean,
 			default: false
 		},
-		// 	是否展示确认按钮
+		// 	是否展示確認按钮
 		showConfirm: {
 			type: Boolean,
 			default: true

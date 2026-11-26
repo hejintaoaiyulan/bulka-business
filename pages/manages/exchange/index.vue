@@ -5,6 +5,9 @@ import { usePageLoading } from "../../../hooks";
 import { delExchange, getExchangeList, overExchange } from "../../../api/exchange";
 import { ActivityStatus } from "../../../utils/fields";
 import { $t } from "@/i18n-helper";
+import { useNavigationTitle } from "@/utils/navigationTitle";
+useNavigationTitle("換購活動管理");
+
 const { dataList, getData, delItem, reload, loadNext } = usePageLoading(getExchangeList, {
   onFinish: uni.stopPullDownRefresh,
 });
@@ -119,7 +122,7 @@ const handleEdit = (val) => {
           v-model="requestParams.activity_name"
           clearable
           prefix-icon="search"
-          placeholder="請輸入活動名稱"
+          placeholder="請輸入活動名稱(中文)"
           :border="false"
           @confirm="search"
         />
@@ -143,7 +146,7 @@ const handleEdit = (val) => {
             <view class="name">{{ item.activity_name }}</view>
             <view class="status">
               <uv-tags
-                :text="ActivityStatus.map.get(item.status)"
+                :text="$t(ActivityStatus.map.get(item.status))"
                 plain
                 size="mini"
                 type="primary"

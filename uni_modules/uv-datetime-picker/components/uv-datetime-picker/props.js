@@ -85,17 +85,17 @@ export default {
 			type: String,
 			default: '取消'
 		},
-		// 确认按钮的文字
+		// 確認按钮的文字
 		confirmText: {
 			type: String,
-			default: '确认'
+			default: '確認'
 		},
 		// 取消按钮的颜色
 		cancelColor: {
 			type: String,
 			default: '#909193'
 		},
-		// 确认按钮的颜色
+		// 確認按钮的颜色
 		confirmColor: {
 			type: String,
 			default: '#3c9cff'
@@ -110,7 +110,7 @@ export default {
 			type: Boolean,
 			default: true
 		},
-		// 是否允许点击确认关闭选择器
+		// 是否允许点击確認关闭选择器
 		closeOnClickConfirm: {
 			type: Boolean,
 			default: true

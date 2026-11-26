@@ -73,7 +73,7 @@ export default {
 			type: Boolean,
 			default: true
 		},
-		// 指定返回用户信息的语言，zh_CN 简体中文，zh_TW 繁体中文，en 英文。只微信小程序有效
+		// 指定返回用戶信息的语言，zh_CN 简体中文，zh_TW 繁体中文，en 英文。只微信小程序有效
 		lang: {
 			type: String,
 			default: 'en'
@@ -101,8 +101,8 @@ export default {
 			type: String,
 			default: ''
 		},
-		// 是否显示会话内消息卡片，设置此参数为 true，用户进入客服会话会在右下角显示"可能要发送的小程序"提示，
-		// 用户点击后可以快速发送小程序消息，open-type="contact"时有效
+		// 是否显示会话内消息卡片，设置此参数为 true，用戶进入客服会话会在右下角显示"可能要发送的小程序"提示，
+		// 用戶点击后可以快速发送小程序消息，open-type="contact"时有效
 		showMessageCard: {
 			type: Boolean,
 			default: true
@@ -155,7 +155,7 @@ export default {
 		},
 		// 自定义按钮文本样式
 		customTextStyle: {
-			type: [Object,String],
+			type: [Object, String],
 			default: ''
 		},
 		...uni.$uv?.props?.button
