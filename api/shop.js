@@ -19,3 +19,13 @@ export const shopStatictis = () => {
 export const getShopToDayStatistics = (params) => {
   return request.get('/store/shop/toDayStatistics', params)
 }
+
+// 獲取門店門口二維碼
+export const getEntranceCode = () => {
+  return request.post('/store/shop/entranceCode', {})
+}
+
+// 更換門店門口二維碼
+export const rotateEntranceCode = (params) => {
+  return request.post('/store/shop/rotateEntranceCode', params)
+}

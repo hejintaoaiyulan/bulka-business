@@ -52,6 +52,14 @@
       }
     },
     {
+      "path": "pages/account/entrance-code",
+      "style": {
+        "navigationBarTitleText": "門店二維碼",
+        "navigationBarBackgroundColor": "#000",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
       "path": "pages/account/album",
       "style": {
         "navigationBarTitleText": "商家相冊",

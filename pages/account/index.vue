@@ -69,6 +69,16 @@ onShow(() => {
           </view>
         </view>
 
+        <view class="action-item" @click="handleToRoute('/pages/account/entrance-code')">
+          <view class="action-item-icon">
+            <text class="iconfont icon-iconfontscan"></text>
+          </view>
+          <view class="item-content">
+            <view class="item-title">{{ $t("門店二維碼") }}</view>
+            <view class="item-sub-title">{{ $t("下載或更換門口掃碼進店海報") }}</view>
+          </view>
+        </view>
+
         <view class="action-item" @click="handleToRoute('/pages/wallet/index')">
           <view class="action-item-icon">
             <text class="iconfont icon-qianbao"></text>
